@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This module is deprecated and replaced by [samlingar-service](../samlingar-service/)
+
 # smalingar-service – Java RESTful Service API
 
 A Java-based RESTful service that provides search and retrieval functionality for a museum's online collection data, backed by an Apache Solr search index. This API acts as an abstraction layer between client applications and the underlying Solr instance, offering a simplified and consistent interface for querying cultural heritage metadata.
