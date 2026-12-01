@@ -23,17 +23,17 @@ const fields = computed(() => [
   { label: 'results.lithostratigraphy', value: record.value.lithostratigraphicTerms },
   { label: 'results.site', value: record.value.fieldNumber },
 
-  { label: 'results.earliestAgeOrLowestStage', value: record.value.earliestAgeOrLowestStage },
   { label: 'results.latestAgeOrHighestStage', value: record.value.latestAgeOrHighestStage },
+  { label: 'results.earliestAgeOrLowestStage', value: record.value.earliestAgeOrLowestStage },
 
+  { label: 'results.latestPeriodOrHighestSystem', value: record.value.latestPeriodOrHighestSystem },
   {
     label: 'results.earliestPeriodOrLowestSystem',
     value: record.value.earliestPeriodOrLowestSystem
   },
-  { label: 'results.latestPeriodOrHighestSystem', value: record.value.latestPeriodOrHighestSystem },
 
+  { label: 'results.latestEpochOrHighestSeries', value: record.value.latestEpochOrHighestSeries },
   { label: 'results.earliestEpochOrLowestSeries', value: record.value.earliestEpochOrLowestSeries },
-  { label: 'results.latestEpochOrHighestSeries', value: record.value.latestEpochOrHighestSeries }
 ])
 </script>
 

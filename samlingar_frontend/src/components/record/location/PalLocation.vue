@@ -58,15 +58,6 @@ const latitude = ref()
 const longigude = ref()
 const localityName = ref()
 
-const lithostratigraphy = ref()
-
-const periodMin = ref()
-const periodMax = ref()
-const epochMax = ref()
-const epochMin = ref()
-const stageMax = ref()
-const stageMin = ref()
-
 const state = ref()
 const water = ref()
 
@@ -79,15 +70,6 @@ onMounted(async () => {
     county,
     decimalLongitude,
     decimalLatitude,
-
-    earliestPeriodOrLowestSystem,
-    latestPeriodOrHighestSystem,
-    latestEpochOrHighestSeries,
-    earliestEpochOrLowestSeries,
-    latestAgeOrHighestStage,
-    earliestAgeOrLowestStage,
-
-    lithostratigraphicTerms,
 
     locality,
     stateProvince,
@@ -108,17 +90,6 @@ onMounted(async () => {
   }
 
   localityName.value = locality
-
-  lithostratigraphy.value = lithostratigraphicTerms
-
-  periodMin.value = earliestPeriodOrLowestSystem
-  periodMax.value = latestPeriodOrHighestSystem
-
-  epochMin.value = earliestEpochOrLowestSeries
-  epochMax.value = latestEpochOrHighestSeries
-
-  stageMin.value = earliestAgeOrLowestStage
-  stageMax.value = latestAgeOrHighestStage
 
   water.value = waterBody
 })
