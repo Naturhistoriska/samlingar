@@ -5,7 +5,7 @@ build-docker: build
 	docker build -f src/main/docker/Dockerfile.jvm -t naturhistoriska/samlingar-service-dev .
 
 run:
-	./mvnw quarkus:dev
+	TZ=GMT ./mvnw quarkus:dev
 
 run-docker:
 	docker run -i --rm -p 8080:8080 \
