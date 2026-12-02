@@ -8,3 +8,11 @@ updates:
       default:
         patterns:
           - "*"
+  - package-ecosystem: "maven"
+    directory: "/samlingar-service"
+    schedule:
+      interval: "weekly"
+    groups:
+      default:
+        patterns:
+          - "*"
