@@ -29,7 +29,7 @@
     "vue-matomo": "^4.2.0",
     "vue-moment": "^4.1.0",
     "vue-router": "^4.4.0",
-    "vue3-lazyload": "^0.3.8",
+    "vue3-lazyload": "^0.4.2",
     "vue3-spinners": "^1.2.2",
     "vuex": "^4.1.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
