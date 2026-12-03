@@ -83,11 +83,19 @@ function buildSwedishMonthLabel(keys) {
   const formatter = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' })
 
   const localizedMonths = keys.map((str) => {
-    const date = new Date(str) // Parses e.g. 'Nov
+    const date = parseMonthYear(str)
     const newDate = formatter.format(date)
     return newDate // e.g. "nov. 2024" in French
   })
   return localizedMonths
+}
+
+function parseMonthYear(str) {
+  const MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+  const [mon, year] = str.trim().split(/\s+/);
+  const m = MONTHS.indexOf(mon.slice(0, 3).toLowerCase());
+  if (m === -1 || !/^\d{4}$/.test(year)) return null;
+  return new Date(Number(year), m, 1); // local time
 }
 </script>
 <style scoped>
