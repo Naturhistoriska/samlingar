@@ -48,7 +48,7 @@ function initMap(latitude, longitude) {
     .setZoom(5)
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     minZoom: 1,
-    maxZoom: 7,
+    maxZoom: 17,
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(initialMap.value)
 
