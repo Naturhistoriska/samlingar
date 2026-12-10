@@ -36,7 +36,6 @@ public class SamlingarService {
     }
 
     public String initalData() {
-        LOG.info("initalData");
         return solr.initalData();
     }
 
@@ -55,9 +54,8 @@ public class SamlingarService {
     }
 
     public String freeTextSearch(String text, String mode) {        
-        LOG.info(String.format("freeTextSearch: %s", text));
+        LOG.info(String.format("freeTextSearch: %s, %s", text, mode));
         text = SolrSearchHelper.getInstance().buildFreeTextSearch(text, mode); 
-        LOG.info(String.format("text... : %s", text)); 
         return solr.freeTextSearch(text);
     }
 
@@ -69,14 +67,13 @@ public class SamlingarService {
         if (text != null) {
             text = SolrSearchHelper.getInstance()
                     .buildScientificName(text, COPY_SCIENTIFIC_NAME_KEY, searchMode); 
-            LOG.info(String.format("scientificName: %s", text));
         }
 
         return solr.scientificNameSearch(text);
     }
 
     public String autoCompleteSearch(String text, String field) {
-        LOG.info(String.format("autoCompleteSearch : %s", field));
+        LOG.info(String.format("autoCompleteSearch: %s, %s", text, field));
 
         switch (field) {
             case CATALOG_NUMBER_KEY:

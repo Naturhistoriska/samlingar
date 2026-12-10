@@ -8,13 +8,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.jboss.logging.Logger;
-
 import se.nrm.samlingar.service.utils.StringUtils;
 
 public class SolrSearchHelper {
-    private static final Logger LOG = Logger.getLogger(SolrSearchHelper.class);
-
     private static SolrSearchHelper instance = null;
 
     private final String regex = "([+\\-!(){}\\[\\]^\"~*?:\\\\|&])"; 
@@ -195,10 +191,6 @@ public class SolrSearchHelper {
     }
 
     public String buildAutoCompleteSearchText(String text, String key, boolean isCaseSensitive) {
-        
-        LOG.info(String.format("isCaseSensitive : %s", isCaseSensitive));
-        LOG.info(String.format("buildAutoCompleteSearchText: %s--%s", text, key));
-        
         if(isCaseSensitive) { 
             return buildContainsSearchText(text, key);
         } else {
@@ -333,7 +325,6 @@ public class SolrSearchHelper {
     }
 
     private String buildContainsSearchText(String text, String key) {
-        LOG.info(String.format("buildContainsSearchText : %s -- %s", text, key));
         StringBuilder seachTextSb = new StringBuilder();
         boolean isUpperCase = Character.isUpperCase(text.charAt(0));
 

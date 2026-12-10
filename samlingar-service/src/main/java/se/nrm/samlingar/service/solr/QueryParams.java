@@ -4,13 +4,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.jboss.logging.Logger;
-
 import jakarta.ws.rs.core.MultivaluedMap;
 
 public class QueryParams {
-    private static final Logger LOG = Logger.getLogger(QueryParams.class);
-
     private final String END_DATE_KEY = "endDate"; 
     private final String NUM_PER_PAGE_KEY = "numPerPage"; 
     private final String SCIENTIFIC_NAME_KEY = "scientificName";
@@ -92,30 +88,42 @@ public class QueryParams {
         if (this.scientificName != null) {
             this.scientificName = SolrSearchHelper.getInstance()
                     .buildScientificName(this.scientificName, COPY_SCIENTIFIC_NAME_KEY, searchMode);
-             
-            LOG.info(String.format("scientificName : %s", scientificName));
         }
         if (this.locality != null) {
-            LOG.info(String.format("locality 1 : %s", this.locality));
             if(!this.locality.contains("\"")) { 
                 this.locality = SolrSearchHelper.getInstance().buildSearchText(
                         this.locality, COPY_LOCALITY_KEY, STARTS_WITH); 
             }
-
-            LOG.info(String.format("locality : %s", this.locality));
         }
         
         if (this.synonyms != null) {
             this.synonyms = SolrSearchHelper.getInstance().buildSynonyms(this.synonyms);
-            LOG.info(String.format("synonyms : %s", this.synonyms));
         }
   
         this.catchall = this.catchall == null ? "*" : this.catchall;
         if (this.catchall != null && !this.catchall.equals("*")) {
             this.catchall = SolrSearchHelper.getInstance().buildFreeTextSearch(this.catchall, this.mode);
         }  
-        LOG.info(String.format("catchall: ---- %s", this.catchall));
          
         this.dateRange = SolrSearchHelper.getInstance().buildDateRange(this.startDate, this.endDate); 
-    }    
+    }
+
+    @Override
+    public String toString() {
+        return "QueryParams{" +
+                "start=" + start +
+                ", numPerPage=" + numPerPage +
+                ", sort='" + sort + '\'' +
+                ", scientificName='" + scientificName + '\'' +
+                ", locality='" + locality + '\'' +
+                ", searchMode='" + searchMode + '\'' +
+                ", startDate='" + startDate + '\'' +
+                ", endDate='" + endDate + '\'' +
+                ", dateRange='" + dateRange + '\'' +
+                ", synonyms='" + synonyms + '\'' +
+                ", catchall='" + catchall + '\'' +
+                ", mode='" + mode + '\'' +
+                ", paramMap=" + paramMap +
+                '}';
+    }
 }

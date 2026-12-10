@@ -56,7 +56,7 @@ public class SolrService {
     private static final String DOCS_KEY = "docs";
 
     private static final String CURSOR_MARK_KEY = "cursorMark";
-    
+
     private static final String DEF_TYPE = "defType";
     private static final String EDISMAX = "edismax"; 
     private static final String QF = "qf";
@@ -64,7 +64,7 @@ public class SolrService {
     private static final String MM_VALUE = "2<75%";
     private static final String CATCHALL = "catchall";
     private static final String COPY_SCIENTIFIC_NAME_KEY = "copy_scientificName";
-       
+
     private static final int MAX_EXPORT = 20000;
     private static final int BATCH_SIZE = 1000;
 
@@ -77,14 +77,14 @@ public class SolrService {
     private static final String DEFAULT_SORT = "catalogedDate desc";
     private static final int DEFAULT_START = 0;
     private static final int DEFAULT_ROWS = 20;
-    
+
     private static final String CATALOGED_DATE_KEY = "catalogedDate";
 
     private static final String GEO_KEY = "geo";
     private static final String IN_SWEDEN_KEY = "inSweden";
     private static final String COORDINATES_KEY = "coordinates";
     private static final String TYPE_STATUS_KEY = "typeStatus";
-    
+
     private static final String PT = "59,15";
 
     private static final String QUERY_KEY = "query";
@@ -100,7 +100,7 @@ public class SolrService {
 
     private final SolrClient client;
 
-    public SolrService(SolrClient client) {        
+    public SolrService(SolrClient client) {
         LOG.info("SolrService created");
         this.client = client;
     }
@@ -114,8 +114,6 @@ public class SolrService {
     }
 
     public String initalData() {
-        LOG.info("initalData");
-         
         final JsonQueryRequest jsonRequest = new JsonQueryRequest()
                 .setQuery(SEARCH_ALL)   
                 .withFacet(COORDINATES_KEY, FACET_COORDINATES)
@@ -124,8 +122,8 @@ public class SolrService {
                 .withFacet(IN_SWEDEN_KEY, FACET_IN_SWEDEN)
                 .withFacet(COLLECTION_NAME_KEY, collectionFacet().setLimit(30))
                 .setLimit(1);
-         
-        try {  
+
+        try {
             return jsonRequest.process(this.client).jsonStr();
         } catch (SolrServerException | IOException e) {
             throw new SolrAccessException(e);
@@ -133,10 +131,9 @@ public class SolrService {
     }
 
     public String search(QueryParams params) {
-
         params.sort = params.sort == null ? DEFAULT_SORT : params.sort;
 
-        LOG.info(String.format("search : %s", params.paramMap.toString()));
+        LOG.info(String.format("search: %s", params));
         final JsonQueryRequest jsonRequest = new JsonQueryRequest()
                 .setQuery(params.catchall)
                 .setOffset(params.start)
@@ -149,11 +146,11 @@ public class SolrService {
         if (!StringUtils.isBlank(params.scientificName)) {
             jsonRequest.withFilter(params.scientificName);
         }
-         
+
         if (!StringUtils.isBlank(params.synonyms)) {
             jsonRequest.withFilter(params.synonyms);
         }
- 
+
         if (!StringUtils.isBlank(params.locality)) {
             jsonRequest.withFilter(params.locality);
         }
@@ -177,7 +174,9 @@ public class SolrService {
         }
     }
 
-    public String simpleSearch(Map<String, String> paramMap) { 
+    public String simpleSearch(Map<String, String> paramMap) {
+        LOG.info(String.format("simpleSearch: %s", paramMap));
+
         final JsonQueryRequest jsonRequest = new JsonQueryRequest()
                 .setQuery(SEARCH_ALL)
                 .setOffset(DEFAULT_START)
@@ -203,7 +202,9 @@ public class SolrService {
     }
 
     public String freeTextSearch(String text) {
-        JsonQueryRequest jsonRequest = new JsonQueryRequest()
+        LOG.info(String.format("freeTextSearch: %s", text));
+
+        final JsonQueryRequest jsonRequest = new JsonQueryRequest()
                 .setQuery(text)
                 .withParam(DEF_TYPE, EDISMAX)
                 .withParam(QF, CATCHALL)
@@ -243,10 +244,10 @@ public class SolrService {
     }
 
     public String autoCompleteSearch(String text, String field) {
-        LOG.info(String.format("autoCompleteSearch: %s -- %s", text, field));
-        
+        LOG.info(String.format("autoCompleteSearch: %s, %s", text, field));
+
         TermsFacetMap facet = new TermsFacetMap(field).setLimit(50); 
-  
+
         final JsonQueryRequest jsonRequest = new JsonQueryRequest()
                 .setQuery(text)
                 .withFacet(FACET_KEY, facet);
@@ -259,6 +260,8 @@ public class SolrService {
     }
 
     public String id(String id) {
+        LOG.info(String.format("id: %s", id));
+
         final JsonQueryRequest jsonRequest = new JsonQueryRequest()
                 .setQuery(ID_FIELD_KEY + id)    
                 .setLimit(1);
@@ -270,8 +273,6 @@ public class SolrService {
     }
 
     public String geojson(QueryParams params) {
-        LOG.info(String.format("geojson... %d -- %d", params.start, params.numPerPage));
- 
         SolrQuery query = new SolrQuery(params.catchall);
         query.addField(ID_KEY);
         query.addField(GEO_KEY);
@@ -317,9 +318,6 @@ public class SolrService {
     }
 
     public String heatmap(QueryParams params) {
-        LOG.info("heatmap");
-
-        // Set query 
         SolrQuery query = new SolrQuery(params.catchall);
         query.setRows(0);
         query.set(FACET_KEY, "true");
@@ -361,7 +359,7 @@ public class SolrService {
     }
 
     public String download(QueryParams params) {
-        LOG.info(String.format("download: %s", params.catchall));
+        LOG.info(String.format("download: %s", params));
 
         JsonArrayBuilder builder = Json.createArrayBuilder();
         int totalRowsToExport = params.numPerPage >= MAX_EXPORT ? MAX_EXPORT : params.numPerPage;
@@ -414,7 +412,6 @@ public class SolrService {
                 String nextCursorMark = response.getNextCursorMark();
 
                 totalExported += batchSize;
-                LOG.info(String.format("totalExported : %s", totalExported));
 
                 if (cursorMark.equals(nextCursorMark)) {
                     done = true;
@@ -427,7 +424,7 @@ public class SolrService {
         }
 
         JsonArray array = builder.build();
-        LOG.info(String.format("size: %d", array.size()));
+        LOG.info(String.format("download size: %d", array.size()));
 
         return array.toString();
     }
@@ -450,9 +447,7 @@ public class SolrService {
     }
   
     public String chart(String collection, String startDate, String endDate, boolean isYearChart) {
-        LOG.info(String.format("chart : %s -- %s", startDate, endDate));
-        LOG.info(String.format("chart collection : %s ", collection));
-
+        LOG.info(String.format("chart: %s, %s, %s, %s", collection, startDate, endDate, isYearChart));
         String gap = isYearChart ? YEAR_GAP : MONTH_GAP;
         try {
             SolrQuery query = new SolrQuery(collection); 
