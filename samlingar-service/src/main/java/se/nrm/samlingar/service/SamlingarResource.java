@@ -4,6 +4,7 @@ import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.jboss.logging.Logger;
 
 import jakarta.inject.Inject;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -71,7 +72,9 @@ public class SamlingarResource {
         description = "Return search results in json"
     )
     @Produces(MediaType.APPLICATION_JSON)
-    public Response freeTextSearch(@QueryParam("catchall") String text, @QueryParam("mode") String mode) {
+    public Response freeTextSearch(
+            @QueryParam("catchall") String text, 
+            @QueryParam("mode") String mode) {
         LOG.info(String.format("freeTextSearch: %s", text));
         return Response.ok(service.freeTextSearch(text, mode)).build();
     }
@@ -84,7 +87,7 @@ public class SamlingarResource {
     )
     @Produces(MediaType.APPLICATION_JSON)
     public Response scientificNameSearch(
-            @QueryParam("scientificname") String text,
+            @QueryParam("scientificname") @NotNull String text,
             @QueryParam("searchMode") String searchMode, 
             @QueryParam("start") int start, 
             @QueryParam("numPerPage") int numPerPage,
@@ -100,8 +103,9 @@ public class SamlingarResource {
         description = "Return search results in json"
     )
     @Produces(MediaType.APPLICATION_JSON)
-    public Response autoCompleteSearch(@QueryParam("text") String text,
-            @QueryParam("field") String field) {
+    public Response autoCompleteSearch(
+            @QueryParam("text") @NotNull String text,
+            @QueryParam("field") @NotNull String field) {
         LOG.info(String.format("autoCompleteSearch: %s -- %s ", text, field));
         return Response.ok(service.autoCompleteSearch(text, field)).build();
     }
@@ -113,7 +117,7 @@ public class SamlingarResource {
         description = "Return search results in json"
     )
     @Produces(MediaType.APPLICATION_JSON)
-    public Response id(@QueryParam("id") String id) { 
+    public Response id(@QueryParam("id") @NotNull String id) { 
         LOG.info(String.format("id: %s", id)); 
         return Response.ok(service.id(id)).build();
     }
@@ -125,7 +129,7 @@ public class SamlingarResource {
             description = "Return geojson data"
     )
     @Produces(MediaType.APPLICATION_JSON)
-    public Response geojson(@Context UriInfo uriInfo ) { 
+    public Response geojson(@Context UriInfo uriInfo) { 
         LOG.info("geojson");
         return Response.ok(service.geojson(uriInfo.getQueryParameters())).build(); 
     }
@@ -137,7 +141,7 @@ public class SamlingarResource {
         description = "Return data in json"
     )
     @Produces(MediaType.APPLICATION_JSON)
-    public Response heatmap(@Context UriInfo uriInfo ) { 
+    public Response heatmap(@Context UriInfo uriInfo) { 
         LOG.info("heatmap");
         return Response.ok(service.heatmap(uriInfo.getQueryParameters())).build();
     }
@@ -149,7 +153,7 @@ public class SamlingarResource {
         description = "Return data in json"
     ) 
     @Produces(MediaType.APPLICATION_JSON)
-    public Response download(@Context UriInfo uriInfo ) {  
+    public Response download(@Context UriInfo uriInfo) {  
         LOG.info("download");
         return Response.ok(service.download(uriInfo.getQueryParameters())).build();
     }
