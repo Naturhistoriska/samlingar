@@ -142,7 +142,7 @@ onMounted(async () => {
   occurrenceAttRemarks.value = occurrenceAttributeRemarks
   otherCatNumbers.value = otherCatalogNumbers ? otherCatalogNumbers.join(', ') : ''
 
-  preparationList.value = prepCount ? prepCount : ''
+  preparationList.value = prepCount ? prepCount : []
   preparationString.value = preparationList.value.join(' | ')
 
   remarks.value = occurrenceRemarks
